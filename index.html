@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine’s Day ❤️</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+.fade-in {
+  animation: fadeIn 2s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.heart {
+  position: absolute;
+  font-size: 18px;
+  animation: float 8s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-1000px); opacity: 0; }
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-rose-200 via-pink-100 to-red-200 min-h-screen flex items-center justify-center relative overflow-hidden">
+
+<!-- Main Card -->
+<div class="bg-white/90 backdrop-blur-md p-12 rounded-3xl shadow-2xl text-center max-w-xl z-10">
+
+  <h1 class="text-4xl font-light text-rose-600 mb-6 fade-in" style="animation-delay:0.5s;">
+    Happy Valentine’s Day ❤️
+  </h1>
+
+  <p class="text-gray-700 text-lg leading-relaxed mb-6 fade-in" style="animation-delay:1.5s;">
+    In a world full of temporary things,  
+    you are the feeling I want permanently.
+  </p>
+
+  <p class="text-gray-800 text-lg leading-relaxed mb-8 fade-in" style="animation-delay:2.5s;">
+    I don’t need perfect moments —  
+    I just need ordinary days with you.
+  </p>
+
+  <div class="fade-in" style="animation-delay:3.5s;">
+    <p class="text-2xl text-rose-600 font-medium mb-6">
+      Will you be my Valentine? 💖
+    </p>
+
+    <button onclick="sayYes()"
+      class="bg-rose-500 hover:bg-rose-600 text-white px-8 py-3 rounded-full text-lg shadow-lg transition">
+      YES ❤️
+    </button>
+  </div>
+</div>
+
+<!-- Final Screen -->
+<div id="finalScreen" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-20">
+  <div class="bg-white rounded-3xl p-10 text-center max-w-md shadow-2xl">
+    <h2 class="text-3xl text-rose-600 mb-4">You just made me the happiest ❤️</h2>
+    <p class="text-gray-700 text-lg leading-relaxed">
+      Today isn’t special because it’s Valentine’s Day.  
+      It’s special because I get to love you.<br>
+      LYSM babe's💗<br>
+      -Mahathi♥️Guhan
+    </p>
+  </div>
+</div>
+
+<script>
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "0px";
+  heart.style.animationDuration = Math.random() * 4 + 5 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 400);
+
+function sayYes() {
+  document.getElementById("finalScreen").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
